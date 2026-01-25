@@ -30,7 +30,7 @@ const manifest = {
   },
   version: packageJson.version,
   description: '__MSG_extensionDescription__',
-  host_permissions: ['<all_urls>'],
+  host_permissions: ['https://www.youtube.com/*', 'https://youtube.com/*'],
   permissions: ['storage', 'scripting', 'tabs', 'notifications', 'sidePanel'],
   options_page: 'options/index.html',
   background: {
@@ -49,23 +49,23 @@ const manifest = {
   },
   content_scripts: [
     {
-      matches: ['http://*/*', 'https://*/*', '<all_urls>'],
+      matches: ['*://m.youtube.com/*', '*://www.youtube.com/*', 'https://www.youtube.com/*', 'https://youtube.com/*'],
       js: ['content/all.iife.js'],
     },
     {
-      matches: ['https://example.com/*'],
+      matches: ['*://m.youtube.com/*', '*://www.youtube.com/*', 'https://www.youtube.com/*', 'https://youtube.com/*'],
       js: ['content/example.iife.js'],
     },
     {
-      matches: ['http://*/*', 'https://*/*', '<all_urls>'],
+      matches: ['*://m.youtube.com/*', '*://www.youtube.com/*', 'https://www.youtube.com/*', 'https://youtube.com/*'],
       js: ['content-ui/all.iife.js'],
     },
     {
-      matches: ['https://example.com/*'],
+      matches: ['*://m.youtube.com/*', '*://www.youtube.com/*', 'https://www.youtube.com/*', 'https://youtube.com/*'],
       js: ['content-ui/example.iife.js'],
     },
     {
-      matches: ['http://*/*', 'https://*/*', '<all_urls>'],
+      matches: ['*://m.youtube.com/*', '*://www.youtube.com/*', 'https://www.youtube.com/*', 'https://youtube.com/*'],
       css: ['content.css'],
     },
   ],
